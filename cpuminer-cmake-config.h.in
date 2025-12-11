@@ -1,0 +1,57 @@
+#pragma once
+
+/* Package information */
+#define PACKAGE_NAME "@PROJECT_NAME@"
+#define PACKAGE_VERSION "@PROJECT_VERSION@"
+#define PACKAGE_STRING "@PROJECT_NAME@ @PROJECT_VERSION@"
+#define PACKAGE_TARNAME "@PROJECT_NAME@"
+#define PACKAGE_URL "@PROJECT_URL@"
+#define PACKAGE_BUGREPORT "@PACKAGE_BUGREPORT@"
+
+/* System headers availability — adjust if needed */
+#undef HAVE_ALLOCA
+#undef HAVE_ALLOCA_H
+#undef HAVE_DECL_BE32DEC
+#undef HAVE_DECL_BE32ENC
+#undef HAVE_DECL_LE32DEC
+#undef HAVE_DECL_LE32ENC
+#undef HAVE_GETOPT_LONG
+#undef HAVE_INTTYPES_H
+#undef HAVE_STDINT_H
+#undef HAVE_STDIO_H
+#undef HAVE_STDLIB_H
+#undef HAVE_STRINGS_H
+#undef HAVE_STRING_H
+#undef HAVE_SYSLOG_H
+#undef HAVE_SYS_ENDIAN_H
+#undef HAVE_SYS_PARAM_H
+#undef HAVE_SYS_STAT_H
+#undef HAVE_SYS_SYSCTL_H
+#undef HAVE_SYS_TYPES_H
+#undef HAVE_UNISTD_H
+
+/* Optional features */
+#ifndef USE_ASM
+#cmakedefine01 USE_ASM
+#endif
+
+#ifndef USE_AVX
+#cmakedefine01 USE_AVX
+#endif
+
+#ifndef USE_AVX2
+#cmakedefine01 USE_AVX2
+#endif
+
+#ifndef USE_XOP
+#cmakedefine01 USE_XOP
+#endif
+
+/* Other configuration */
+#undef C_ALLOCA
+#undef STACK_DIRECTION
+#undef STDC_HEADERS
+#undef VERSION
+
+/* Define size_t if not defined */
+#undef size_t

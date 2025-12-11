@@ -154,9 +154,11 @@ static unsigned long accepted_count = 0L;
 static unsigned long rejected_count = 0L;
 static double *thr_hashrates;
 
+#if 0
 #ifdef HAVE_GETOPT_LONG
 #include <getopt.h>
 #else
+
 struct option {
 	const char *name;
 	int has_arg;
@@ -164,6 +166,8 @@ struct option {
 	int val;
 };
 #endif
+#endif
+#include <getopt.h>
 
 static char const usage[] = "\
 Usage: " PROGRAM_NAME " [OPTIONS]\n\
@@ -210,20 +214,13 @@ Options:\n\
   -h, --help            display this help text and exit\n\
 ";
 
+
 static char const short_options[] =
-#ifndef WIN32
-	"B"
-#endif
-#ifdef HAVE_SYSLOG_H
-	"S"
-#endif
-	"a:c:Dhp:Px:qr:R:s:t:T:o:u:O:V";
+	"Ba:c:Dhp:Px:qr:R:s:t:T:o:u:O:VS";
 
 static struct option const options[] = {
 	{ "algo", 1, NULL, 'a' },
-#ifndef WIN32
 	{ "background", 0, NULL, 'B' },
-#endif
 	{ "benchmark", 0, NULL, 1005 },
 	{ "cert", 1, NULL, 1001 },
 	{ "coinbase-addr", 1, NULL, 1013 },
@@ -243,9 +240,7 @@ static struct option const options[] = {
 	{ "retries", 1, NULL, 'r' },
 	{ "retry-pause", 1, NULL, 'R' },
 	{ "scantime", 1, NULL, 's' },
-#ifdef HAVE_SYSLOG_H
 	{ "syslog", 0, NULL, 'S' },
-#endif
 	{ "threads", 1, NULL, 't' },
 	{ "timeout", 1, NULL, 'T' },
 	{ "url", 1, NULL, 'o' },
@@ -1826,11 +1821,11 @@ static void parse_cmdline(int argc, char *argv[])
 	int key;
 
 	while (1) {
-#if HAVE_GETOPT_LONG
+
 		key = getopt_long(argc, argv, short_options, options, NULL);
-#else
-		key = getopt(argc, argv, short_options);
-#endif
+
+		//key = getopt(argc, argv, short_options);
+
 		if (key < 0)
 			break;
 
